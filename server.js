@@ -1,35 +1,82 @@
+require('dotenv').config();
+const mysql = require('mysql2');
 const express = require('express');
-const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
+const nodemailer = require('nodemailer');
 const app = express();
 
-// 1. Connect to your SQL Database
-const db = new sqlite3.Database('./travel_agency.db');
-
-// 2. Middleware to read the form data
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname)));
 
-// 3. Serve your HTML file
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+// 1. Setup the connection to MySQL
+const db = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: 'tiger', // Ensure this is your correct password
+    database: 'travel_agency'
 });
 
-// 4. THE BRIDGE: Handle the form submission
+db.connect((err) => {
+    if (err) {
+        console.error('Error connecting to MySQL:', err.message);
+        return;
+    }
+    console.log('Successfully connected to MySQL Workbench!');
+});
+
+// 2. The Booking Route
 app.post('/book', (req, res) => {
-    const { name, email, destination } = req.body;
+    // 1. Capture the data from your HTML form
+    const { name, email, destination, date, passengers } = req.body;
+
+    // 2. MYSQL: Save details to your 'bookings' table
+    const sql = 'INSERT INTO bookings (customer_name, email, destination, travel_date, passengers) VALUES (?, ?, ?, ?, ?)';
     
-    const sql = `INSERT INTO bookings (name, email, destination) VALUES (?, ?, ?)`;
-    
-    db.run(sql, [name, email, destination], (err) => {
+    db.query(sql, [name, email, destination, date, passengers], (err, result) => {
         if (err) {
-            console.error(err.message);
-            return res.send("Internal Server Error");
+            console.error("Database Error:", err.message);
+            return res.status(500).send("Error saving booking to database.");
         }
-        res.send(`<h1>Success!</h1><p>Thank you ${name}, your trip to ${destination} is booked!</p><a href="/">Go Back</a>`);
+
+        // --- UPDATED EMAIL LOGIC ---
+        const transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: process.env.EMAIL_USER, // Gets email from .env
+                pass: process.env.EMAIL_PASS  // Gets password from .env
+            }
+        });
+        
+        // 4. EMAIL: Define the content
+        const mailOptions = {
+            from: 'theerthasujith05@gmail.com',
+            to: email, // This sends it to the customer
+            subject: `Booking Confirmed: ${destination}`,
+            html: `
+                <h3>Hello ${name},</h3>
+                <p>Your trip to <b>${destination}</b> is confirmed!</p>
+                <ul>
+                    <li>Date: ${date}</li>
+                    <li>Passengers: ${passengers}</li>
+                </ul>
+                <p>Enjoy your vacation!</p>`
+        };
+
+        // 5. Send the mail
+        transporter.sendMail(mailOptions, (error, info) => {
+            if (error) {
+                console.log("Email Error:", error);
+            } else {
+                console.log('Confirmation sent to: ' + email);
+            }
+        });
+
+        // 6. Final success message to the browser
+        res.send(`<h1>Success!</h1><p>Booking confirmed for ${name}. A confirmation email has been sent to ${email}.</p>`);
     });
 });
 
-// 5. Start the server
+// Start the server
 app.listen(3000, () => {
-    console.log("Server is running at http://localhost:3000");
+    console.log('Server is running at http://localhost:3000');
 });

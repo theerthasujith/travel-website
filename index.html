@@ -3,102 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-<style>
-  body {
-    background-color: #e3f2fd; /* Light Sky Blue */
-    color: #0d47a1;             /* Dark Blue Text */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    text-align: center;
-    padding: 20px;
-  }
-  h1 {
-    color: #1565c0;
-    font-size: 3rem;
-  }
-  button {
-    background-color: #ff9800; /* Bright Orange Button */
-    color: white;
-    padding: 15px 30px;
-    border: none;
-    border-radius: 50px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    margin-top: 20px;
-  }
-  button:hover {
-    background-color: #e68900; /* Darkens when you hover your mouse */
-  }
-  ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  li {
-    background: white;
-    margin: 10px auto;
-    width: 200px;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  }
-<div class="booking-section">
-    <h2>Book Your Dream Vacation</h2>
-    <form>
-        <input type="text" placeholder="Your Full Name" required>
-        <br>
-        <input type="email" placeholder="Your Email Address" required>
-        <br>
-        <select>
-            <option>Select Destination</option>
-            <option>Paris, France</option>
-            <option>Bali, Indonesia</option>
-            <option>Swiss Alps</option>
-        </select>
-        <br>
-        <button type="submit" class="submit-btn">Reserve My Spot</button>
-    </form>
-</div>
-</style>
+    <title>Travel Agency Portfolio</title>
+    <style>
+        body {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #1565c0;
+            font-size: 3rem;
+        }
+        .booking-container {
+            background: white;
+            margin: 20px auto;
+            width: 350px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; /* Important for alignment */
+        }
+        .submit-btn {
+            background-color: #ff9800;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .submit-btn:hover {
+            background-color: #e68900;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: white;
+            margin: 10px auto;
+            width: 200px;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
 </head>
 <body>
+
     <h1>Explore the World with Us</h1>
-  <p>Discover the best beaches, mountains, and cities at the lowest prices.</p>
+    <p>Discover the best beaches, mountains, and cities at the lowest prices.</p>
   
-  <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500" alt="Travel Image" style="width:80%; border-radius:10px;">
+    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500" alt="Travel Image"
+     style="width: 80%; border-radius: 10px; margin-bottom: 20px;">
 
-  <div class="destinations">
-    <h3>Our Top Destinations:</h3>
-    <ul>
-      <li>Paris, France</li>
-      <li>Bali, Indonesia</li>
-      <li>Swiss Alps</li>
-    </ul>
-  </div>
+    <div class="destinations">
+        <h3>Our Top Destinations:</h3>
+        <ul>
+            <li>Paris, France</li>
+            <li>Bali, Indonesia</li>
+            <li>Swiss Alps</li>
+        </ul>
+    </div>
 
-  </button>
-
-  </div> <div class="booking-container">
-        <h2>Book Your Dream Vacation</h2>
+    <div class="booking-container">
+        <h2 style="text-align: center;">Book Your Trip</h2>
         <form action="/book" method="POST">
-            <label for="name">Full Name:</label><br>
-            <input type="text" id="name" name="name" placeholder="Enter your name" required>
-            <br>
+            <label>Full Name:</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
 
-            <label for="email">Email Address:</label><br>
-            <input type="email" id="email" name="email" placeholder="example@mail.com" required>
-            <br>
+            <label>Email Address:</label>
+            <input type="email" name="email" placeholder="example@mail.com" required>
 
-            <label for="destination">Where do you want to go?</label><br>
-            <input type="text" id="destination" name="destination" placeholder="Destination" required>
-            <br>
+            <label>Destination:</label>
+            <select name="destination" required>
+                <option value="">Select a city</option>
+                <option value="Paris">Paris, France</option>
+                <option value="Bali">Bali, Indonesia</option>
+                <option value="Swiss Alps">Swiss Alps</option>
+            </select>
 
-            <label for="date">Departure Date:</label><br>
-            <input type="date" id="date" name="date" required>
-            <br>
+            <label>Travel Date:</label>
+            <input type="date" name="date" required>
 
-            <label for="passengers">Number of Passengers:</label><br>
-            <input type="number" id="passengers" name="passengers" min="1" max="10" required>
-            <br><br>
+            <label>Number of Passengers:</label>
+            <input type="number" name="passengers" min="1" max="10" required>
 
             <button type="submit" class="submit-btn">Confirm Booking</button>
         </form>
